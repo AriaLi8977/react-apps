@@ -15,6 +15,7 @@ function App(props) {
     key={task.id}
     toggleTaskCompleted={toggleTaskCompleted}
     deleteTask={deleteTask}
+    editTask={editTask}
   />);
 
   function addTask(name){
@@ -33,6 +34,14 @@ function App(props) {
   function deleteTask(id){
     const remainingTasks = tasks.filter(task=>id!=task.id)
     setTasks(remainingTasks);
+  }
+
+  function editTask(id, newName){
+    const editedTasks = tasks.map(task=>{
+      if(task.id===id) return {...task, name: newName}
+      return task;
+    })
+    return setTasks(editedTasks);
   }
 
   return (
